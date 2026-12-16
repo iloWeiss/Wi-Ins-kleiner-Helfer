@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.supabase.co; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>Wi-Ins kleiner Helfer</title>
+<meta name="description" content="Lern-App für Wirtschaftsinformatik mit Praxisfragen, Erklärungen und Probeprüfung.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#ffcb2e">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css">
+</head><body>
+<main id="auth"><div class="bd"><div class="in"><h1>Wi-Ins kleiner Helfer</h1><svg viewBox="0 0 240 230" role="img" aria-label="Ein kleiner Käfer mit Brille hält eine Lernkarte hoch">
+<ellipse cx="118" cy="224" rx="86" ry="9" fill="#221a30" opacity=".18"/>
+<g stroke="#221a30" stroke-width="8" stroke-linecap="round" fill="none"><path d="M78 196l-8 26M150 196l8 26M62 150l-32 14M172 142l24-44"/><path d="M96 54Q90 26 70 20M134 54Q142 28 160 24"/></g>
+<circle cx="68" cy="19" r="8" fill="#221a30"/><circle cx="163" cy="23" r="8" fill="#221a30"/>
+<path d="M48 148C48 98 82 78 115 78s68 20 68 70-32 62-68 62-67-12-67-62Z" fill="#e5333f"/>
+<path d="M150 88c22 12 33 32 33 60 0 50-32 62-68 62-12 0-24-1-34-5 46-2 78-30 69-117Z" fill="#b91f30"/>
+<path d="M115 110v100" stroke="#221a30" stroke-width="6"/><g fill="#221a30"><circle cx="80" cy="146" r="12"/><circle cx="96" cy="183" r="9"/><circle cx="148" cy="148" r="12"/><circle cx="138" cy="185" r="9"/></g>
+<path d="M64 94c0-32 22-50 51-50s51 18 51 50c0 14-22 24-51 24s-51-10-51-24Z" fill="#33284a"/><path d="M78 72c8-14 20-19 32-20" stroke="#6b5a8e" stroke-width="6" stroke-linecap="round" fill="none"/>
+<g fill="#fff" stroke="#ffcb2e" stroke-width="5"><circle cx="96" cy="86" r="16"/><circle cx="134" cy="86" r="16"/></g><path d="M112 85h6" stroke="#ffcb2e" stroke-width="5"/><circle cx="100" cy="85" r="6" fill="#221a30"/><circle cx="138" cy="83" r="6" fill="#221a30"/><path d="M106 107q9 6 18 0" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
+<g transform="rotate(9 200 66)"><rect x="168" y="34" width="62" height="74" rx="8" fill="#221a30" opacity=".25"/><rect x="164" y="28" width="62" height="74" rx="8" fill="#fff"/><path d="M180 64l10 11 21-26" stroke="#11693f" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg></div></div><div class="box">
+<div id="amsg" class="msg" role="status"></div>
+<section id="a-load"><p>Einen Moment …</p></section>
+<section id="a-login" hidden><h2>Anmelden</h2><form id="f-login"><label>E-Mail<input id="l-mail" type="email" autocomplete="username" required></label><label>Passwort<input id="l-pw" type="password" autocomplete="current-password" required></label><button class="go">Anmelden</button></form><div class="links"><button class="lnk" data-v="reg">Neues Konto erstellen</button><button class="lnk" data-v="forgot">Passwort vergessen</button></div></section>
+<section id="a-reg" hidden><h2>Konto erstellen</h2><form id="f-reg"><label>Name<input id="r-name" maxlength="40" autocomplete="given-name" required></label><label>E-Mail<input id="r-mail" type="email" autocomplete="username" required></label><label>Passwort (mindestens 10 Zeichen)<input id="r-pw" type="password" minlength="10" autocomplete="new-password" required></label><label class="chk"><input id="r-ok" type="checkbox" required><span>Ich habe die <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a> gelesen.</span></label><button class="go">Konto erstellen</button></form><div class="links"><button class="lnk" data-v="login">Ich habe schon ein Konto</button></div></section>
+<section id="a-forgot" hidden><h2>Passwort vergessen</h2><form id="f-forgot"><label>E-Mail<input id="g-mail" type="email" autocomplete="username" required></label><button class="go">Link schicken</button></form><div class="links"><button class="lnk" data-v="login">Zurück zur Anmeldung</button></div></section>
+<section id="a-new" hidden><h2>Neues Passwort</h2><form id="f-new"><label>Neues Passwort (mindestens 10 Zeichen)<input id="n-pw" type="password" minlength="10" autocomplete="new-password" required></label><button class="go">Passwort speichern</button></form><div class="links"><button class="lnk" id="n-no">Abbrechen</button></div></section>
+<section id="a-wait" hidden><h2>Dein Zugang ist noch nicht offen</h2><p style="margin-top:10px" id="w-txt"></p><button class="go" id="w-re" style="margin-top:18px">Nochmals prüfen</button><div class="links"><button class="lnk" id="w-out">Abmelden</button><button class="lnk" id="w-del">Konto löschen</button></div></section>
+</div></main>
+<div id="sync" role="status" hidden></div>
+<main id="home" hidden>
+<header id="hero"><div class="in"><div class="tx"><h1>Wi-Ins kleiner Helfer</h1><p id="stand">Dreizehn Themen, eigene Praxisfälle.</p></div>
+<svg viewBox="0 0 240 230" role="img" aria-label="Ein kleiner Käfer mit Brille hält eine Lernkarte hoch">
+<ellipse cx="118" cy="224" rx="86" ry="9" fill="#221a30" opacity=".18"/>
+<g stroke="#221a30" stroke-width="8" stroke-linecap="round" fill="none"><path d="M78 196l-8 26M150 196l8 26M62 150l-32 14M172 142l24-44"/><path d="M96 54Q90 26 70 20M134 54Q142 28 160 24"/></g>
+<circle cx="68" cy="19" r="8" fill="#221a30"/><circle cx="163" cy="23" r="8" fill="#221a30"/>
+<path d="M48 148C48 98 82 78 115 78s68 20 68 70-32 62-68 62-67-12-67-62Z" fill="#e5333f"/>
+<path d="M150 88c22 12 33 32 33 60 0 50-32 62-68 62-12 0-24-1-34-5 46-2 78-30 69-117Z" fill="#b91f30"/>
+<path d="M115 110v100" stroke="#221a30" stroke-width="6"/><g fill="#221a30"><circle cx="80" cy="146" r="12"/><circle cx="96" cy="183" r="9"/><circle cx="148" cy="148" r="12"/><circle cx="138" cy="185" r="9"/></g>
+<path d="M64 94c0-32 22-50 51-50s51 18 51 50c0 14-22 24-51 24s-51-10-51-24Z" fill="#33284a"/><path d="M78 72c8-14 20-19 32-20" stroke="#6b5a8e" stroke-width="6" stroke-linecap="round" fill="none"/>
+<g fill="#fff" stroke="#ffcb2e" stroke-width="5"><circle cx="96" cy="86" r="16"/><circle cx="134" cy="86" r="16"/></g><path d="M112 85h6" stroke="#ffcb2e" stroke-width="5"/><circle cx="100" cy="85" r="6" fill="#221a30"/><circle cx="138" cy="83" r="6" fill="#221a30"/><path d="M106 107q9 6 18 0" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
+<g transform="rotate(9 200 66)"><rect x="168" y="34" width="62" height="74" rx="8" fill="#221a30" opacity=".25"/><rect x="164" y="28" width="62" height="74" rx="8" fill="#fff"/><path d="M180 64l10 11 21-26" stroke="#11693f" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg></div></header>
+<div class="in">
+<section class="blk"><h2>Wie möchtest du üben?</h2><div class="row seg" id="mode"></div><p class="mut" id="mnote" style="margin-top:8px"></p></section>
+<section class="blk"><h2>Wie viele Fragen?</h2><div class="row seg" id="len"></div></section>
+<section class="blk"><h2>Schwierigkeit</h2><div class="row seg" id="lvl"></div></section>
+<section class="blk"><h2>Themen</h2><div id="mods"></div><div class="row"><button class="lnk" id="all">Alle wählen</button><button class="lnk" id="none">Keine</button></div></section>
+<div style="position:sticky;bottom:0;padding-block:12px;background:var(--bg)"><button class="go" id="go" disabled>Fragen werden geladen</button></div>
+<section style="padding-block:20px 48px">
+<details><summary>Mein Konto</summary><p class="mut" id="konto"></p><div class="row"><button id="out">Abmelden</button><button id="pwneu">Passwort ändern</button></div></details>
+<details><summary>Quellen und Hinweise</summary><p class="mut">Alle Fragen sind eigens für diese App geschrieben, die Firmen und Fälle sind erfunden. Aussagen zu Normen und Gesetzen verweisen auf öffentliche Quellen (Stand Dezember 2026). Aufgaben ohne Link beruhen auf allgemeinem Fachwissen. Die App ist kein offizielles Prüfungsmaterial und steht in keiner Verbindung zu den genannten Organisationen.</p><div id="srcs" class="mut"></div></details>
+<details><summary>Fortschritt löschen</summary><p class="mut">Alle deine Ergebnisse werden auf allen Geräten gelöscht. Das lässt sich nicht rückgängig machen.</p><button id="del">Ergebnisse endgültig löschen</button></details>
+<details><summary>Konto löschen</summary><p class="mut">Dein Konto und alle Ergebnisse werden sofort gelöscht. Tippe zur Bestätigung deine E-Mail-Adresse ein.</p><input id="kdel" type="email" autocomplete="off" aria-label="E-Mail zur Bestätigung" style="width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:8px 12px;font-size:16px"><button id="kgo" disabled>Konto endgültig löschen</button></details>
+<p class="mut" id="hmsg" role="status" style="margin-top:12px"></p></section></div></main><main id="quiz" hidden><div class="top"><div class="in"><b id="cnt"></b><span id="clock"></span><button id="quit">Beenden</button></div></div><div id="qb"><b></b></div>
+<div class="in" style="padding-block:20px 40px"><p class="mut" id="meta"></p><h1 id="qt" tabindex="-1" style="letter-spacing:0"></h1><p class="mut" id="hint" style="margin-bottom:10px"></p><div id="ops"></div><form id="num"><input id="nv" inputmode="decimal" autocomplete="off" aria-label="Deine Zahl"><span id="unit"></span></form><div id="fb" role="status"></div><button class="go" id="next" style="margin-top:18px"></button></div></main>
+<main id="done" hidden><div style="background:var(--sun);padding-block:32px"><div class="in"><p id="big"></p><h2 id="dt" style="margin-top:8px"></h2><p id="dm" style="margin-top:6px"></p></div></div>
+<div class="in" style="padding-block:20px 48px"><div style="display:grid;gap:10px"><button class="go" id="again"></button><button id="back">Zur Startseite</button></div><section id="per" class="blk"></section><section id="rev" class="blk"></section></div></main>
+<p class="foot"><a href="datenschutz.html">Datenschutz und Impressum</a></p>
+<script src="lib/supabase.js"></script><script src="config.js"></script><script src="app.js"></script></body></html>
